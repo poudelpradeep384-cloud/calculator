@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+<style>
+*{
+    margin: 0;
+    padding:0;
+}
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: aquamarine;
+}
+h2{
+    text-align: center;color: rgb(247, 242, 242);
+    font-size: 30px;
+    margin-top: 8px;
+     margin-bottom: 10px;
+}
+.container{
+height:560px;
+width:340px;
+background-color: black;
+margin-top:50px;
+border-radius: 17px;
+
+
+
+}
+input{
+    height:85px;
+    width: 80%;
+align-items: center;
+background-color: black;
+border: 2px solid rgb(46, 45, 45);
+margin-bottom: 45px;
+margin-top:40px;
+margin-left: 28px;
+
+color: white;
+font-size: 40px;
+border-radius: 15px;
+padding-left:9px;
+text-align: right;
+padding-right:10px;
+outline: none;
+}
+button{
+    height:68px;
+    width:68px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 30px;
+    color:white;
+    border: none;
+    gap:10px;
+    margin-bottom: 7px;
+    background-color:rgb(43, 30, 30);
+
+    
+    justify-content: space-around;
+    align-items: center;
+
+}
+button:hover{
+    background-color:rgb(167, 109, 2);
+}
+.divide,.multiply,.minus,.plus,.equal{
+    background-color: rgb(238, 166, 10);
+}
+.elements{
+    height:395px;
+    width: 300px;
+
+    margin-left:25px;
+}
+
+.row1{
+    display: flex;
+    align-items: space-around;
+    gap:3px;
+    margin-right: 15px;
+    margin-left: 0px;
+}
+.delete,.clear,.percent{
+background-color:rgb(114, 82, 82);    
+}
+
+</style>
+    </head>
+<body>
+    <div class="container">
+        <h2>Calculator</h2>
+        <input type="number">
+        <div class="elements">
+<div class="row1">
+ <button class="delete"><i class="fa-regular fa-delete-left"></i></button>
+ <button class="clear">dsd</button>
+ <button class="percent">d</button
+<button class="percent">d</button
+
+ 
+ </div>
+<div class="row2">
+   <button class="7">7</button>
+<button class="8">8</button>
+<button class="9">9</button>
+<button class="multiply"><i class="fa-regular fa-xmark"></i></button>
+
+
+</div>
+<div class="row3">
+    <button class="4">4</button>
+     <button class="5">5</button>
+      <button class="6">6</button>
+       <button class="minus"><i class="fa-regular fa-minus"></i></button>
+</div>
+<div class="row4">
+     <button class="1">1</button>
+      <button class="2">2</button>
+       <button class="3">3</button>
+        <button class="plus"><i class="fa-regular fa-plus"></i></button>
+</div>
+<div class="row5">
+     <button class="00">00</button>
+      <button class="0">0</button>
+       <button class="dot">.</button>
+        <button class="equal"><i class="fa-regular fa-equals"></i></button>
+</div>
+</div>
+    </div>
+<script>
+let string="";
+let buttons=document.querySelectorAll("button");
+let input=document.querySelector("input");
+
+let arr= Array.from(buttons);
+arr.forEach(btn=>{
+    
+    btn.addEventListener("click",(e)=>{
+        
+        if(e.target.innerHTML=="="){
+            string=eval(string);
+            input.value=string;
+            
+        }
+        else if(e.target.innerText=="AC"){
+            string="";
+            input.value=string;
+        }
+  else if(e.target.innerText=="C"){
+            string=string.toString().slice(0,-1);
+            input.value=string;
+        }
+    
+        else{
+        string+=e.target.innerHTML;
+        input.value=string;
+        }
+        
+    })
+})
+ 
+</script>
+</body>
+</html>
